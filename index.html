@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Porto Six Bridges Audio Guide</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f8;
+    margin: 0;
+    color: #183447;
+}
+
+header {
+    background: #124563;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+main {
+    max-width: 750px;
+    margin: auto;
+    padding: 15px;
+}
+
+.station {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.station h2 {
+    margin-top: 0;
+    color: #124563;
+}
+
+button {
+    background: #087b9b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 18px;
+    margin: 5px 5px 5px 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:focus-visible {
+    outline: 3px solid orange;
+}
+
+.stop {
+    background: #a34040;
+}
+
+.story {
+    display: none;
+    line-height: 1.7;
+}
+
+.photo {
+    background: #dceaf0;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.photo a {
+    color: #124563;
+    font-weight: bold;
+}
+
+.info {
+    background: #fff3d3;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #536775;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Discover Porto's Six Bridges</h1>
+    <p>Douro River Audio Guide</p>
+    <p>Vila Nova de Gaia, Portugal</p>
+    <p>English Self-Guided Tour</p>
+</header>
+
+<main>
+
+<div class="info">
+    <strong>Welcome aboard!</strong>
+    <p>
+        Select a landmark and tap Listen.
+        Each audio story stops automatically.
+        Use headphones for the best experience.
+    </p>
+    <button class="stop" onclick="stopAudio()">
+        ■ Stop Audio
+    </button>
+</div>
+
+<div id="stations"></div>
+
+</main>
+
+<footer>
+    Porto Six Bridges Audio Guide
+</footer>
+
+<script>
+
+const stations = [
+
+{
+title: "1. Vila Nova de Gaia",
+search: "Vila Nova de Gaia waterfront Porto",
+text: `Welcome aboard our journey along the beautiful Douro River!
+
+We are starting in Vila Nova de Gaia, directly across the river from the historic city of Porto.
+
+Gaia is world-famous for its port wine cellars.
+
+For centuries, barrels of wine traveled down the Douro River from the vineyards of the Douro Valley.
+
+The wine was then stored and matured in the cellars along this waterfront before being shipped around the world.
+
+Look along the riverbank. You may see traditional wooden boats called rabelos.
+
+These boats remind us of the time when transporting wine was a dangerous adventure.
+
+And here is an interesting little detail.
+
+Although port wine takes its name from Porto, many of its most famous cellars are actually located across the river, right here in Gaia.
+
+So when someone says they are drinking port in Porto, they might actually be in Gaia!`
+},
+
+{
+title: "2. Dom Luís I Bridge",
+search: "Dom Luis I Bridge Porto",
+text: `Welcome to one of Porto's most famous landmarks, the magnificent Dom Luís the First Bridge.
+
+Opened in eighteen eighty-six, this impressive iron bridge connects Porto with Vila Nova de Gaia.
+
+It has two levels.
+
+The upper level is used by metro trains and pedestrians, while the lower level carries road traffic and pedestrians.
+
+The bridge was designed by Théophile Seyrig, an engineer who had previously worked with Gustave Eiffel.
+
+Its enormous iron arch has become one of the most recognizable symbols of Porto.
+
+Here is an interesting fact.
+
+Many visitors believe that Gustave Eiffel designed this bridge.
+
+But that is not correct.
+
+Eiffel's company was responsible for another famous bridge farther upstream, the Maria Pia Bridge.
+
+So Porto has two remarkable iron bridges connected to the same great era of engineering.
+
+One became a symbol of the city, while the other became a monument to railway history.`
+},
+
+{
+title: "3. Historic Ribeira",
+search: "Ribeira Porto historic waterfront",
+text: `Look toward the northern bank of the Douro River.
+
+You are looking at Ribeira, one of Porto's oldest and most picturesque neighborhoods.
+
+Notice the colorful houses rising above the waterfront.
+
+For centuries, this was a busy commercial district.
+
+Merchants, sailors, fishermen, and wine traders worked along these quays.
+
+Today, the waterfront is filled with restaurants, cafés, and visitors from around the world.
+
+But imagine this scene several hundred years ago.
+
+Instead of tourists taking photographs, you would have seen sailors loading cargo, merchants negotiating prices, and wooden boats arriving from the Douro Valley.
+
+The historic center of Porto is recognized as part of a UNESCO World Heritage Site.
+
+Here is a little thought for you.
+
+The buildings may look romantic today, but for the people who once worked here, the river was not a tourist attraction.
+
+It was their livelihood.`
+},
+
+{
+title: "4. Serra do Pilar Monastery",
+search: "Mosteiro da Serra do Pilar Porto",
+text: `Look high above the southern bank of the Douro River.
+
+You may see the impressive Monastery of Serra do Pilar.
+
+This historic monastery is especially famous for its circular church and cloister.
+
+Its position above the river gives it spectacular views across Porto and Vila Nova de Gaia.
+
+The monastery has also witnessed important military events in Portuguese history.
+
+Today, it is one of the most recognizable landmarks in the Porto skyline.
+
+Here is a small observation.
+
+Visitors often climb to the monastery because they want to photograph the famous Dom Luís Bridge.
+
+But from our boat, the monastery itself becomes part of the perfect photograph.
+
+Sometimes the best viewpoint is also one of the most beautiful things to look at.`
+},
+
+{
+title: "5. Infante Dom Henrique Bridge",
+search: "Ponte Infante Dom Henrique Porto",
+text: `We are approaching the Infante Dom Henrique Bridge.
+
+This modern bridge opened in two thousand and three.
+
+It is named after Prince Henry the Navigator, one of the most famous figures associated with Portugal's Age of Exploration.
+
+Unlike Porto's older iron bridges, this structure is made primarily of concrete.
+
+Its slender arch is an impressive example of modern engineering.
+
+The bridge carries road traffic between Porto and Vila Nova de Gaia.
+
+Its construction helped provide an additional road crossing when the upper level of the Dom Luís Bridge was adapted for metro trains.
+
+Here is an interesting comparison.
+
+The Dom Luís Bridge celebrates the dramatic iron engineering of the nineteenth century.
+
+The Infante Bridge represents the clean and elegant concrete engineering of the twenty-first century.
+
+Two very different styles, separated by more than a hundred years.
+
+Which one do you prefer?`
+},
+
+{
+title: "6. Maria Pia Bridge",
+search: "Ponte Maria Pia Porto",
+text: `Here is one of the most historically important bridges in Porto.
+
+The Maria Pia Bridge opened in eighteen seventy-seven.
+
+It was built by Gustave Eiffel's company, years before the Eiffel Tower became the most famous landmark in Paris.
+
+The bridge was designed to carry railway trains across the Douro River.
+
+Its elegant iron arch was an extraordinary engineering achievement for its time.
+
+For more than a century, trains crossed the river on this remarkable structure.
+
+In nineteen ninety-one, railway traffic moved to the nearby São João Bridge.
+
+The Maria Pia Bridge was retired from railway service.
+
+But unlike many retired structures, it was not demolished.
+
+It remains standing as an important monument to engineering history.
+
+And here is our little anecdote.
+
+The Maria Pia Bridge has been retired for decades.
+
+But unlike most retirees, it still receives thousands of admiring visitors!`
+},
+
+{
+title: "7. São João Bridge",
+search: "Ponte Sao Joao Porto railway bridge",
+text: `The São João Bridge opened in nineteen ninety-one.
+
+It was built to replace the historic Maria Pia Bridge for railway traffic.
+
+The contrast between the two bridges is remarkable.
+
+The Maria Pia Bridge is a delicate iron structure from the nineteenth century.
+
+The São João Bridge is a modern concrete railway bridge.
+
+Looking at both bridges together is like taking a short journey through more than one hundred years of engineering history.
+
+The name São João refers to Saint John.
+
+Saint John is especially important to Porto, which celebrates the famous São João Festival every June.
+
+The celebrations are known for music, street parties, and fireworks.
+
+So this bridge carries a name that is closely connected to the identity of the city.
+
+Engineering and local tradition meet here above the Douro.`
+},
+
+{
+title: "8. Freixo Bridge",
+search: "Ponte do Freixo Porto",
+text: `We are approaching the Freixo Bridge.
+
+Opened in nineteen ninety-five, this bridge carries road traffic across the Douro River.
+
+It is the easternmost of the six traditional bridges included in Porto's famous river cruise.
+
+The surrounding landscape looks different from the historic waterfront near Ribeira.
+
+Here we see more of the modern city and its transport infrastructure.
+
+This bridge is an important connection in the regional road network.
+
+On many six-bridges cruises, the boat turns around near this part of the river.
+
+And here is a useful little surprise.
+
+Reaching the last bridge upstream does not mean our adventure is finished.
+
+It means we can now enjoy many of Porto's landmarks from a completely different direction.
+
+Keep your camera ready!`
+},
+
+{
+title: "9. Traditional Rabelo Boats",
+search: "Traditional Rabelo boats Porto Douro",
+text: `Along the waterfront, look for the traditional wooden boats known as rabelos.
+
+These vessels played an important role in the history of port wine.
+
+Before modern roads, railways, and river dams, wine barrels were transported down the Douro River by boat.
+
+The journey could be extremely difficult.
+
+The river had strong currents, dangerous rocks, and challenging sections.
+
+Rabelo boats were specially adapted to these conditions.
+
+Their flat bottoms and distinctive steering arrangements helped crews navigate the river.
+
+Today, traditional-looking rabelo boats are closely associated with tourism and the history of port wine.
+
+Here is an amusing contrast.
+
+In the past, a journey along the Douro could be dangerous and exhausting.
+
+Today, we are enjoying the same river while relaxing and taking photographs.
+
+Times have certainly changed!`
+},
+
+{
+title: "10. Port Wine Cellars",
+search: "Port wine cellars Vila Nova de Gaia waterfront",
+text: `The southern bank of the Douro is famous for its port wine cellars.
+
+For centuries, wine produced in the Douro Valley was transported to Vila Nova de Gaia.
+
+Here, it could be stored, matured, blended, and prepared for export.
+
+The location near the Atlantic Ocean helped connect the wine trade with international markets.
+
+Port wine became especially important in trade between Portugal and Britain.
+
+Several famous port wine companies still maintain a strong presence in Gaia.
+
+You may recognize some of their names on the buildings along the waterfront.
+
+Port wine comes in different styles, including ruby, tawny, and white port.
+
+And here is a little geographical curiosity.
+
+The grapes grow far upstream in the Douro Valley.
+
+The wine traditionally matured here in Gaia.
+
+But the finished product became famous around the world under the name Porto.
+
+One wine, several places, and a fascinating history.`
+},
+
+{
+title: "11. Arrábida Bridge",
+search: "Ponte da Arrabida Porto",
+text: `Ahead is the magnificent Arrábida Bridge.
+
+This impressive concrete arch bridge opened in nineteen sixty-three.
+
+It was designed by the Portuguese engineer Edgar Cardoso.
+
+At the time of its construction, its reinforced concrete arch was an extraordinary engineering achievement.
+
+The bridge carries road traffic high above the Douro River.
+
+From our boat, you can appreciate the enormous scale of the structure.
+
+The Arrábida Bridge is the westernmost of the six classic bridges on this cruise.
+
+Now for a little quiz.
+
+We have seen bridges from different periods of Porto's history.
+
+Can you remember which of the six is the oldest?
+
+The answer is the Maria Pia Bridge, which opened in eighteen seventy-seven.
+
+And which bridge is the newest of the traditional six?
+
+That is the Infante Dom Henrique Bridge, opened in two thousand and three.`
+},
+
+{
+title: "12. Afurada Fishing Village",
+search: "Afurada fishing village Vila Nova de Gaia",
+text: `Toward the western end of our journey, on the Vila Nova de Gaia side, lies Afurada.
+
+This neighborhood is traditionally associated with fishing and maritime life.
+
+For generations, local families depended on the river and the Atlantic Ocean for their livelihoods.
+
+Fishing boats, nets, and seafood traditions remain important parts of its identity.
+
+Depending on our route and visibility, you may be able to see part of this neighborhood from the water.
+
+Afurada offers a different side of the Douro.
+
+Instead of monumental bridges and grand wine cellars, its story is about everyday life and the people who worked on the water.
+
+And that is worth remembering.
+
+The Douro River helped create the wealth of Porto.
+
+But it also supported generations of ordinary families whose stories are just as important.`
+},
+
+{
+title: "13. Return to Vila Nova de Gaia",
+search: "Porto Douro river skyline Vila Nova de Gaia",
+text: `As our cruise comes to an end, take one more look at the beautiful skyline of Porto.
+
+During our journey, we have discovered six remarkable bridges.
+
+We have traveled through different periods of engineering history.
+
+We have seen the historic waterfront of Ribeira, the port wine cellars of Gaia, and the traditional boats that once carried wine down the Douro.
+
+But perhaps the most important story is the river itself.
+
+For centuries, the Douro connected people, vineyards, merchants, engineers, and travelers.
+
+Today, it continues to bring visitors from all over the world to this extraordinary city.
+
+Thank you for joining our journey through Porto and Vila Nova de Gaia.
+
+We hope you enjoyed the bridges, the stories, and the wonderful views.
+
+And remember, Porto is a city best appreciated slowly.
+
+Preferably with a beautiful view and perhaps a glass of port wine.
+
+Enjoy the rest of your visit to Portugal!`
+}
+
+];
+
+let currentStation = -1;
+
+function stopAudio() {
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    currentStation = -1;
+
+    document.querySelectorAll(".play").forEach(button => {
+        button.textContent = "▶ Listen";
+    });
+}
+
+function playAudio(index) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Speech playback is not supported on this device.");
+        return;
+    }
+
+    if (currentStation === index) {
+        stopAudio();
+        return;
+    }
+
+    stopAudio();
+
+    const station = stations[index];
+
+    const speech = new SpeechSynthesisUtterance(station.text);
+
+    speech.lang = "en-US";
+    speech.rate = 0.88;
+    speech.pitch = 1;
+
+    const voices = speechSynthesis.getVoices();
+
+    const englishVoices = voices.filter(voice =>
+        voice.lang.toLowerCase().startsWith("en")
+    );
+
+    if (englishVoices.length > 0) {
+        speech.voice =
+            englishVoices[index % englishVoices.length];
+    }
+
+    currentStation = index;
+
+    const button = document.getElementById("play-" + index);
+    button.textContent = "■ Stop";
+
+    speech.onend = function() {
+        if (currentStation === index) {
+            stopAudio();
+        }
+    };
+
+    speech.onerror = function() {
+        if (currentStation === index) {
+            stopAudio();
+        }
+    };
+
+    speechSynthesis.speak(speech);
+}
+
+function toggleStory(index) {
+
+    const story = document.getElementById("story-" + index);
+
+    if (story.style.display === "block") {
+        story.style.display = "none";
+    } else {
+        story.style.display = "block";
+    }
+}
+
+function createStations() {
+
+    const container = document.getElementById("stations");
+
+    stations.forEach((station, index) => {
+
+        const card = document.createElement("section");
+        card.className = "station";
+
+        const title = document.createElement("h2");
+        title.textContent = station.title;
+
+        const photo = document.createElement("div");
+        photo.className = "photo";
+
+        const photoLink = document.createElement("a");
+
+        photoLink.href =
+            "https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search="
+            + encodeURIComponent(station.search);
+
+        photoLink.target = "_blank";
+        photoLink.rel = "noopener noreferrer";
+
+        photoLink.textContent = "📷 View real photos";
+
+        photo.appendChild(photoLink);
+
+        const playButton = document.createElement("button");
+        playButton.className = "play";
+        playButton.id = "play-" + index;
+        playButton.textContent = "▶ Listen";
+
+        playButton.onclick = function() {
+            playAudio(index);
+        };
+
+        const readButton = document.createElement("button");
+        readButton.textContent = "Read Story";
+
+        readButton.onclick = function() {
+            toggleStory(index);
+        };
+
+        const story = document.createElement("p");
+        story.className = "story";
+        story.id = "story-" + index;
+        story.textContent = station.text;
+
+        card.appendChild(title);
+        card.appendChild(photo);
+        card.appendChild(playButton);
+        card.appendChild(readButton);
+        card.appendChild(story);
+
+        container.appendChild(card);
+    });
+}
+
+createStations();
+
+</script>
+
+</body>
+</html>
